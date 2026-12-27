@@ -1,7 +1,7 @@
 # Positive and Negative Testing
 
 **Course:** 192-211 Automated Software Testing  
-**Student:** Aeint Kyi Pyar Soe (6705140003)  
+**Student:** Phone Pyae (6705140070)  
 **Institution:** Siam University  
 
 
