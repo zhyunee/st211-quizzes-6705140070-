@@ -3,8 +3,8 @@
 **Course:** 192-211 Automated Software Testing  
 **Student:** Phone Pyae (6705140070)
 **Institution:** Siam University  
-**Parent Directory:** LAB2
-
+**Parent Directory:** [LAB2
+](https://github.com/zhyunee/st211-quizzes-6705140070-/tree/fa8bfcc9f50d8ca48229c61e7e99f98a79d9b2d7/LAB2)
 ---
 
 ## Overview
