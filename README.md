@@ -1,194 +1,195 @@
-# Lab 02: Writing Effective Test Cases & Test Design Techniques
 
-**Course:** 192-211 Automated Software Testing  
-**Student:** Aeint Kyi Pyar Soe (6705140003)  
+# 192-211 Automated Software Testing
+
+**Student:** Phone Pyae
+**Student ID:** 6705140070
+**Program:** Bachelor of Science in Information Technology (BSc IT), 3rd Year  
 **Institution:** Siam University  
+**Repository:**  [ (https://github.com/zhyunee/st211-quizzes-6705140070-)](https://github.com/zhyunee/st211-quizzes-6705140070-.git)
 
 ---
 
 ## Overview
 
-This directory contains the laboratory exercises for **Lab 02: Writing Effective Test Cases**. The primary focus of this lab is understanding the qualities of robust, maintainable, and deterministic test suites. It explores key unit testing principles, anti-patterns to avoid, and essential test design techniques:
-
-- **Single Responsibility in Tests vs. The "Fat Test" Anti-Pattern**
-- **Test Independence vs. Shared Mutable State**
-- **Intention-Revealing Test Naming Conventions** (`test_<action>_<condition>_<expected_result>`)
-- **Boundary Value Analysis (BVA) & Edge Case Testing**
-- **Positive vs. Negative Testing Methodologies**
+This repository contains the laboratory exercises, assignments, and test suites completed for the **192-211 Automated Software Testing** course. The codebase focuses on practical automated testing using Python and the `pytest` framework, demonstrating modern software verification methodologies, test design techniques, boundary value analysis, test isolation, and parameterized testing.
 
 ---
 
-## Directory Structure
+## Repository Structure
 
 ```text
-Lab02-EffectiveTestCases/
-├── bad-test/
-│   ├── bank.py                          # BankAccount domain model
-│   ├── test_bad_example.py              # Demonstration of chained / "fat" test anti-pattern
-│   └── README.md                        # Fat test documentation
-├── clear-AAA-test/
-│   ├── bank.py                          # BankAccount domain model
-│   ├── test_bank.py                     # Clean, single-responsibility test following AAA
-│   └── README.md                        # Clear AAA test documentation
-├── dependent-independent-tests/
-│   ├── bank.py                          # BankAccount domain model
-│   ├── test_dependent.py                # Anti-pattern: tests sharing mutable state & order dependent
-│   ├── test_independent.py              # Best practice: isolated tests with fresh instances
-│   └── README.md                        # Test independence documentation
-├── descriptive-test-names/
-│   ├── bank.py                          # BankAccount domain model
-│   ├── test_named.py                    # Living documentation with descriptive test names
-│   └── README.md                        # Descriptive test naming documentation
-├── edge-cases-and-boundary-values/
-│   ├── grades.py                        # Grade classifier with range validation
-│   ├── test_grades.py                   # Boundary value analysis & negative out-of-range testing
-│   └── README.md                        # Boundary value analysis documentation
-├── postive-negative-testing/
-│   ├── validators.py                    # Email regex validator & age domain validator
-│   ├── test_positive.py                 # Happy-path test cases (valid formats and boundary ages)
-│   ├── test_negative.py                 # Error handling tests (invalid emails, negative/string ages)
-│   └── README.md                        # Positive and negative testing documentation
-└── README.md                            # Lab 02 documentation
+st211-quizzes-6705140003/
+├── Lab01-TestingFundamentals/           # Lab 01: Core testing basics & AAA pattern
+│   ├── AAA-pattern-calculator/          # Arrange-Act-Assert demonstration
+│   ├── calculator/                      # Unit testing basic arithmetic functions
+│   ├── failing-test/                    # Failure inspection & regex error matching
+│   ├── test_first.py                    # Introductory assertions (math, strings, lists)
+│   ├── test_with_print.py               # Assertion verification with print statements
+│   └── README.md                        # Lab 01 detailed documentation
+│
+├── Lab02-EffectiveTestCases/            # Lab 02: Test design, isolation & boundary analysis
+│   ├── bad-test/                        # "Fat test" anti-pattern demonstration
+│   ├── clear-AAA-test/                  # Refactored single-responsibility test
+│   ├── dependent-independent-tests/     # Shared state anti-pattern vs. test isolation
+│   ├── descriptive-test-names/          # Intention-revealing test naming conventions
+│   ├── edge-cases-and-boundary-values/  # Boundary Value Analysis (BVA) on grading logic
+│   ├── postive-negative-testing/        # Positive and negative validation testing
+│   └── README.md                        # Lab 02 detailed documentation
+│
+├── Lab03-Assertions-Organizations/      # Lab 03: Advanced assertions, organization & configuration
+│   ├── assertion-types/                 # Collection assertions & float precision (approx)
+│   ├── configuration-with-pytest.ini/   # pytest.ini configuration & strict marker validation
+│   ├── custom-markers/                  # Custom markers (smoke, slow, regression) & -m filters
+│   ├── organizing-tests-in-classes/     # Grouping tests under TestShoppingCart classes
+│   ├── skipping-and-expected-failures/  # Skip (unconditional/conditional) & xfail/xpass
+│   └── README.md                        # Lab 03 detailed documentation
+│
+├── Lab04-FixturesAndTestDataManagement/ # Lab 04: Fixtures & test data management
+│   ├── factory-fixtures/                # Dynamic object generation & batch teardown
+│   ├── fixture-scope/                   # Fixture lifecycles & sharing scopes
+│   ├── fixtures/                        # Reusable test dependencies & dependency injection
+│   ├── setup-and-teardown/              # Resource allocation & guaranteed cleanup
+│   ├── sharing-fixtures-with-conftest.py/ # Global directory-level fixture discovery
+│   └── README.md                        # Lab 04 detailed documentation
+│
+├── Lab05-Parametrization/               # Lab 05: Parameterized testing & data-driven tests
+│   ├── basic-parameterization/          # Single & paired @pytest.mark.parametrize
+│   ├── data-driven-testing-from-external-files/ # CSV & JSON external data loaders
+│   ├── multiple-parameters/            # Multi-argument & Cartesian product combinations
+│   ├── parameter-ids-and-readability/   # Custom test IDs & per-parameter xfail marks
+│   ├── parametrized-fixtures/           # Multi-environment fixtures via request.param
+│   └── README.md                        # Lab 05 detailed documentation
+│
+├── Lab06-MockingAndTestDoubles/          # Lab 06: Test doubles, mocking & dependency isolation
+│   ├── code-that-depends-on-randomness/  # Isolating non-deterministic dependencies (randomness)
+│   │   ├── test_problem.py               # Weak non-deterministic test anti-pattern
+│   │   ├── test_solution.py              # Deterministic testing with unittest.mock.patch
+│   │   ├── weather.py                    # Random weather simulation domain model
+│   │   └── README.md                     # Randomness isolation guide
+│   ├── payment.py                        # PaymentGateway & OrderProcessor domain models
+│   ├── test_mock_basics.py               # Core Mock object mechanics & return values
+│   └── README.md                         # Lab 06 detailed documentation
+│
+├── Code-Coverage/                       # Code Coverage: Statement, branch & condition analysis
+│   ├── access.py                        # SUT: Role-based access control logic
+│   ├── test_access_weak.py              # Incomplete condition coverage anti-pattern
+│   ├── test_access_complete.py          # Complete truth table MC/DC condition coverage
+│   ├── shipping.py                      # SUT: Parcel shipping calculator & free shipping predicate
+│   ├── test_shipping.py                 # Partial coverage suite (73% statement coverage)
+│   ├── test_shipping_complete.py        # 100% statement & branch coverage suite
+│   └── README.md                        # Code coverage detailed documentation
+│
+├── RomanConversion/                     # Roman Numeral Converter & Test Suite
+│   ├── roman.py                         # Bidirectional converter & interactive CLI
+│   ├── test_roman.py                    # Parameterized unit & negative test suite
+│   └── README.md                        # Roman conversion detailed documentation
+│
+└── README.md                            # Main repository documentation
 ```
 
 ---
 
-## Exercise Details & Core Concepts
+## Modules & Lab Summaries
 
-### 1. The "Fat Test" Anti-Pattern vs. Clear AAA Testing (`bad-test/` & `clear-AAA-test/`)
+| Module | Directory | Key Topics & Concepts | Detailed Guide |
+|---|---|---|:---:|
+| **Lab 01** | [`Lab01-TestingFundamentals/`](./Lab01-TestingFundamentals/) | Testing fundamentals, Pytest discovery, AAA pattern, basic assertions, exception assertions (`pytest.raises`) | [View README](./Lab01-TestingFundamentals/README.md) |
+| **Lab 02** | [`Lab02-EffectiveTestCases/`](./Lab02-EffectiveTestCases/) | "Fat test" anti-patterns, test independence vs. shared state, descriptive test naming, Boundary Value Analysis (BVA), positive & negative testing | [View README](./Lab02-EffectiveTestCases/README.md) |
+| **Lab 03** | [`Lab03-Assertions-Organizations/`](./Lab03-Assertions-Organizations/) | Deep collection comparisons, IEEE 754 float precision, class-based tests, custom markers, skipping & xfail, `pytest.ini` configuration | [View README](./Lab03-Assertions-Organizations/README.md) |
+| **Lab 04** | [`Lab04-FixturesAndTestDataManagement/`](./Lab04-FixturesAndTestDataManagement/) | Pytest fixtures (`@pytest.fixture`), dependency injection, setup/teardown (`yield`), fixture scopes, global sharing (`conftest.py`), factory fixtures | [View README](./Lab04-FixturesAndTestDataManagement/README.md) |
+| **Lab 05** | [`Lab05-Parametrization/`](./Lab05-Parametrization/) | Parameterized testing (`@pytest.mark.parametrize`), Cartesian products, custom parameter IDs, per-test xfail marks, parametrized fixtures, data-driven testing (JSON/CSV) | [View README](./Lab05-Parametrization/README.md) |
+| **Lab 06** | [`Lab06-MockingAndTestDoubles/`](./Lab06-MockingAndTestDoubles/) | Test doubles & mocks (`unittest.mock`), isolating non-deterministic dependencies (randomness), mock object configuration, dependency injection, 100% branch coverage | [View README](./Lab06-MockingAndTestDoubles/README.md) |
+| **Code Coverage** | [`Code-Coverage/`](./Code-Coverage/) | Statement coverage, branch coverage, condition coverage (MC/DC truth tables), `pytest-cov`, missing line analysis, HTML coverage reports | [View README](./Code-Coverage/README.md) |
+| **Roman Converter** | [`RomanConversion/`](./RomanConversion/) | Bidirectional Roman-to-Integer converter, classical grammar rules, round-trip canonical validation, `@pytest.mark.parametrize` suite | [View README](./RomanConversion/README.md) |
 
-#### The Anti-Pattern (`bad-test/test_bad_example.py`)
-```python
-def test_everything_at_once():
-    account = BankAccount(100)
-    account.deposit(50)
-    account.withdraw(30)
-    account.deposit(10)
-    assert account.balance == 130
+---
+
+## Summary of Testing Principles & Techniques
+
+1. **Arrange-Act-Assert (AAA) Pattern:** Standardizing unit test layout across three distinct phases: setting up data (Arrange), executing the action under test (Act), and verifying the outcome (Assert).
+2. **Test Independence & Isolation:** Preventing tests from sharing mutable state (e.g., global object instances). Each test instantiates fresh dependencies to ensure determinism and arbitrary execution order.
+3. **Descriptive Test Naming:** Structuring test names according to the `test_<action>_<condition>_<expected_result>` pattern so test results serve as living specifications.
+4. **Boundary Value Analysis (BVA):** Focusing test cases on partition boundaries (e.g., minimum valid, maximum valid, just-above, just-below, and out-of-range thresholds) where defects most frequently occur.
+5. **Positive & Negative Testing:** Validating both the happy path (valid inputs) and error handling paths (raising expected exceptions such as `ValueError` and `TypeError`).
+6. **Floating-Point Arithmetic Verification:** Utilizing `pytest.approx()` to prevent false failures caused by IEEE 754 binary floating-point representation limits (`0.1 + 0.2 != 0.3`).
+7. **Class-Based Organization:** Organizing related test functions inside `Test*` classes without constructors to namespace test suites and enable clean reporting.
+8. **Parameterized Testing:** Leveraging `@pytest.mark.parametrize` to execute identical assertion logic against diverse datasets, boundary conditions, and invalid inputs without duplicating test code.
+9. **Fixtures & Dependency Injection:** Centralizing test object creation and state management using `@pytest.fixture`, injecting fresh dependencies per test to eliminate Arrange duplication and ensure isolation.
+10. **Test Doubles & Mocking:** Intercepting non-deterministic, slow, or volatile dependencies using `unittest.mock` (`Mock`, `patch`) to guarantee reproducible test outcomes, test collaborator interactions, and achieve complete branch coverage.
+11. **External Data-Driven Testing (DDT):** Decoupling datasets from test code by loading external CSV and JSON data files dynamically at test collection time.
+12. **Code Coverage Analysis (Statement, Branch & Condition):** Measuring code execution during test runs using `pytest-cov` and `coverage`. Differentiating between superficial line coverage and comprehensive branch/condition coverage (MC/DC) to eliminate untested logic branches, hidden edge cases, and short-circuit boolean flaws.
+
+---
+
+## Prerequisites & Installation
+
+### Environment Requirements
+- **Python:** Version 3.8 or higher
+- **Pytest:** Version 7.0 or higher
+
+### Installing Dependencies
+Ensure `pytest` and code coverage plugins are installed in your Python environment:
+```bash
+pip install pytest pytest-cov coverage
 ```
-- **Why this is problematic:**
-  - **Obscured Failure Causes:** If the test fails, it is unclear whether `deposit()` or `withdraw()` caused the defect without debugging.
-  - **Cascading Interruption:** If the first action fails, subsequent operations are never executed.
-  - **Violates Single Responsibility:** A test should verify one specific behavior under one specific condition.
-
-#### The Best Practice (`clear-AAA-test/test_bank.py`)
-```python
-def test_deposit_increases_balance():
-    account = BankAccount(balance=100)
-    new_balance = account.deposit(50)
-    assert new_balance == 150
-```
-- Focuses strictly on a single state transition.
-- Explicit, predictable, and easy to diagnose if broken.
-
----
-
-### 2. Test Independence vs. Shared State (`dependent-independent-tests/`)
-
-#### The Anti-Pattern (`test_dependent.py`)
-- Defines a global `shared_account = BankAccount(100)`.
-- `test_a_deposit` modifies `shared_account` balance to `150`.
-- `test_b_withdraw` depends on `test_a_deposit` running first, expecting balance `120`.
-- **Dangers:**
-  - Tests fail if executed out of alphabetical order, randomized, or in isolation.
-  - Cannot run tests safely in parallel.
-  - Failure in test A causes false failures in test B.
-
-#### The Best Practice (`test_independent.py`)
-- Each test creates its own independent `BankAccount(100)` instance.
-- Tests are completely isolated, idempotent, and can run in any sequence.
-
----
-
-### 3. Descriptive Test Naming (`descriptive-test-names/`)
-Test names serve as executable specifications and living documentation. When a test fails in CI/CD, the test name alone should indicate what went wrong.
-
-- **Naming Pattern:** `test_<action>_<condition>_<expected_result>`
-- **Examples in `test_named.py`:**
-  - `test_deposit_positive_amount_increases_balance`
-  - `test_deposit_negative_amount_raises_value_error`
-  - `test_withdraw_more_than_balance_raises_value_error`
-  - `test_withdraw_exact_balance_leaves_zero`
-
----
-
-### 4. Boundary Value Analysis (BVA) (`edge-cases-and-boundary-values/`)
-Defects cluster predominantly at the boundaries between equivalence partitions rather than in interior ranges.
-
-- **System Under Test (`grades.py`):**
-  - Score range: `0 <= score <= 100` (outside raises `ValueError`)
-  - `80 <= score <= 100` $\rightarrow$ `"A"`
-  - `70 <= score < 80` $\rightarrow$ `"B"`
-  - `60 <= score < 70` $\rightarrow$ `"C"`
-  - `0 <= score < 60` $\rightarrow$ `"F"`
-
-- **Boundary Values Tested in `test_grades.py`:**
-  - **A/B Threshold:** Tests `80` ("A") and `79` ("B") rather than arbitrary values like `85`.
-  - **Pass/Fail Threshold:** Tests `60` ("C", minimum pass) and `59` ("F", maximum fail).
-  - **Valid Domain Extremes:** Tests `0` (minimum valid) and `100` (maximum valid).
-  - **Invalid Extreme:** Tests `-1` to ensure `ValueError` is raised.
-
----
-
-### 5. Positive and Negative Testing (`postive-negative-testing/`)
-A comprehensive test suite verifies both valid behavior and robust error handling.
-
-- **Domain Model (`validators.py`):**
-  - `validate_email(email)`: Validates format against regex pattern.
-  - `validate_age(age)`: Checks integer type and range between `0` and `150`.
-
-- **Positive Tests (`test_positive.py`):**
-  - Standard valid email (`student@siam.edu`)
-  - Subdomain email (`user@mail.example.com`)
-  - Interior age (`25`)
-  - Boundary ages (`0` and `150`)
-
-- **Negative Tests (`test_negative.py`):**
-  - Missing `@` symbol (`invalidemail.com` $\rightarrow$ `ValueError`)
-  - Missing domain (`user@.com` $\rightarrow$ `ValueError`)
-  - Negative age (`-5` $\rightarrow$ `ValueError`)
-  - Invalid type (`"twenty-five"` $\rightarrow$ `TypeError`)
-
----
-
-## Summary of Testing Principles
-
-| Principle | Anti-Pattern | Best Practice Applied |
-|---|---|---|
-| **Scope of Test** | Chained operations (`test_everything_at_once`) | Single behavior per test function |
-| **State Isolation** | Shared global objects (`shared_account`) | Fresh instance created per test |
-| **Naming Clarity** | Vague names (`test1`, `test_bank`) | Descriptive names (`test_withdraw_exact_balance_leaves_zero`) |
-| **Input Selection** | Testing only arbitrary middle values | Boundary Value Analysis (edge thresholds) |
-| **Validation Paths** | Happy path only | Positive and negative testing with `pytest.raises` |
 
 ---
 
 ## How to Run Tests
 
-### Prerequisites
-- Python 3.8+
-- `pytest` installed (`pip install pytest`)
-
-### Running All Lab 02 Tests
+### Running All Tests Across the Repository
+From the root of the repository:
 ```bash
-# Run all Lab 02 tests with verbose output
-python -m pytest Lab02-EffectiveTestCases -v
+# Run all tests
+python -m pytest -v
+
+# Run all tests with standard print output enabled
+python -m pytest -v -s
 ```
 
-### Running Specific Modules
+### Running Tests by Lab / Directory
 ```bash
-# Run clear AAA tests
-python -m pytest Lab02-EffectiveTestCases/clear-AAA-test -v
+# 1. Run Lab 01 (Testing Fundamentals)
+python -m pytest Lab01-TestingFundamentals -v
 
-# Run independent tests
-python -m pytest Lab02-EffectiveTestCases/dependent-independent-tests/test_independent.py -v
+# 2. Run Lab 02 (Effective Test Cases)
+python -m pytest Lab02-EffectiveTestCases -v
 
-# Run descriptive named tests
-python -m pytest Lab02-EffectiveTestCases/descriptive-test-names -v
+# 3. Run Lab 03 (Assertions, Organizations & Configuration)
+python -m pytest Lab03-Assertions-Organizations -v
 
-# Run boundary value analysis tests
-python -m pytest Lab02-EffectiveTestCases/edge-cases-and-boundary-values -v
+# 4. Run Lab 04 (Fixtures & Test Data Management)
+python -m pytest Lab04-FixturesAndTestDataManagement/fixtures -v
 
-# Run positive and negative validation tests
-python -m pytest Lab02-EffectiveTestCases/postive-negative-testing -v
+# 5. Run Lab 05 (Parameterized Testing & Data-Driven Tests)
+python -m pytest Lab05-Parametrization/basic-parameterization -v
+python -m pytest Lab05-Parametrization/multiple-parameters -v
+python -m pytest Lab05-Parametrization/parametrized-fixtures -v
+
+# 6. Run Lab 06 (Mocking & Test Doubles)
+python -m pytest Lab06-MockingAndTestDoubles -v
+python -m pytest Lab06-MockingAndTestDoubles/test_mock_basics.py -v
+python -m pytest Lab06-MockingAndTestDoubles/code-that-depends-on-randomness -v
+
+# 7. Run Roman Numeral Converter Tests
+python -m pytest RomanConversion/test_roman.py -v
+
+# 8. Run Code Coverage Suite & Reports
+python -m pytest Code-Coverage -v
+python -m pytest Code-Coverage --cov=Code-Coverage --cov-report=term-missing --cov-branch
+python -m pytest Code-Coverage/test_shipping.py --cov=shipping --cov-report=term-missing
+python -m pytest Code-Coverage/test_shipping_complete.py --cov=shipping --cov-report=term-missing --cov-branch
+python -m pytest Code-Coverage/test_access_complete.py --cov=access --cov-report=term-missing --cov-branch
+```
+
+### Running Interactive Programs
+```bash
+# Run Roman Numeral Converter CLI
+python RomanConversion/roman.py
+
+# Run Grade Classifier Demo
+python Lab02-EffectiveTestCases/edge-cases-and-boundary-values/grades.py
+
+# Run Bank Account Demo
+python Lab02-EffectiveTestCases/bad-test/bank.py
 ```
