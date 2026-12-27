@@ -1,7 +1,7 @@
 # Exception Testing & Failure Analysis
 
 **Course:** 192-211 Automated Software Testing  
-**Student:** Aeint Kyi Pyar Soe (6705140003)  
+**Student:** Phone Pyae (6705140070)
 **Institution:** Siam University  
 **Parent Directory:** [Lab01-TestingFundamentals](../README.md)
 
